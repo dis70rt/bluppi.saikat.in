@@ -15,7 +15,7 @@ const PhoneMock = ({ src, className = '' }: { src: string; className?: string })
     <div className="relative bg-[#000] rounded-[2.8rem] p-[10px] shadow-2xl shadow-black/60">
       <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[90px] h-[24px] bg-[#000] rounded-b-2xl z-20" />
       <div className="rounded-[2.2rem] overflow-hidden bg-bg">
-        <img src={src} alt="Bluppi app screen" className="w-full h-full object-cover block" loading="lazy" />
+        <img src={src} alt="Bluppi app screen" className="w-full h-full object-cover block" />
       </div>
     </div>
   </div>
@@ -120,21 +120,19 @@ export default function App() {
   return (
     <div className="min-h-screen bg-bg text-textPrimary overflow-x-hidden">
 
-      {/* ── Ambient Background ── */}
-      <div className="fixed inset-0 pointer-events-none z-0">
-        <div className="absolute top-[-20%] left-[-15%] w-[60vw] h-[60vw] bg-primary/[0.06] rounded-full blur-[150px]" style={{ animation: 'float-slow 12s ease-in-out infinite' }} />
-        <div className="absolute top-[30%] right-[-20%] w-[50vw] h-[50vw] bg-accent/[0.05] rounded-full blur-[150px]" style={{ animation: 'float-slow 15s ease-in-out infinite', animationDelay: '3s' }} />
-        <div className="absolute bottom-[-10%] left-[30%] w-[40vw] h-[40vw] bg-primarySoft/[0.03] rounded-full blur-[120px]" style={{ animation: 'float-slow 10s ease-in-out infinite', animationDelay: '6s' }} />
-        {/* Noise overlay */}
-        <div className="absolute inset-0 opacity-[0.012]" style={{ backgroundImage: 'url("data:image/svg+xml,%3Csvg viewBox=\'0 0 256 256\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cfilter id=\'noise\'%3E%3CfeTurbulence type=\'fractalNoise\' baseFrequency=\'0.9\' numOctaves=\'4\' stitchTiles=\'stitch\'/%3E%3C/filter%3E%3Crect width=\'100%25\' height=\'100%25\' filter=\'url(%23noise)\'/%3E%3C/svg%3E")', animation: 'grain 8s steps(10) infinite' }} />
+      {/* ── Preload Images for Gallery ── */}
+      <div className="hidden">
+        {galleryScreens.map((screen, i) => (
+          <img key={i} src={screen.src} alt="preload" />
+        ))}
       </div>
 
       {/* ── Navigation ── */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-bg/70 backdrop-blur-2xl border-b border-divider/30">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
           <a href="#" className="flex items-center gap-2.5 group">
-            <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-              <Music className="w-4 h-4 text-white" />
+            <div className="w-9 h-9 rounded-xl bg-transparent flex items-center justify-center overflow-hidden">
+              <img src="/launcher.png" alt="Bluppi Logo" className="w-full h-full object-cover" />
             </div>
             <span className="text-lg font-bold tracking-tight">Bluppi</span>
           </a>
@@ -221,9 +219,6 @@ export default function App() {
               transition={{ duration: 1, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
               className="relative hidden lg:flex justify-center items-center h-[700px]"
             >
-              {/* Glow behind phones */}
-              <div className="absolute w-[350px] h-[350px] bg-primary/15 rounded-full blur-[100px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" style={{ animation: 'pulse-glow 4s ease-in-out infinite' }} />
-              <div className="absolute w-[250px] h-[250px] bg-accent/10 rounded-full blur-[80px] top-[30%] right-[15%]" style={{ animation: 'pulse-glow 5s ease-in-out infinite', animationDelay: '2s' }} />
 
               {/* Back phone */}
               <div className="absolute -left-2 top-16" style={{ animation: 'float-slow 8s ease-in-out infinite', animationDelay: '1s' }}>
@@ -339,7 +334,7 @@ export default function App() {
                 <p className="text-textSecondary leading-relaxed mb-6">
                   Weekly discovery picks, recently played tracks, active friends listening now — everything curated into a clean feed that knows what matters to you.
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex overflow-x-auto hide-scrollbar gap-2 pb-2 md:pb-0 md:flex-wrap">
                   {['Weekly Discovery', 'Recently Played', 'Suggest Friends', 'Activity Feed'].map(tag => (
                     <span key={tag} className="px-3 py-1.5 rounded-lg bg-surfaceRaised border border-divider text-xs text-textSecondary font-medium">{tag}</span>
                   ))}
@@ -365,7 +360,7 @@ export default function App() {
                 <p className="text-textSecondary leading-relaxed mb-6">
                   Create a Bluppi Session with one tap. Share the room code. Everyone joins, the music syncs, and the live chat flows. It's that simple.
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex overflow-x-auto hide-scrollbar gap-2 pb-2 md:pb-0 md:flex-wrap">
                   {['Room Codes', 'Invite Friends', 'Live Chat', 'Synced Queue'].map(tag => (
                     <span key={tag} className="px-3 py-1.5 rounded-lg bg-surfaceRaised border border-divider text-xs text-textSecondary font-medium">{tag}</span>
                   ))}
@@ -381,7 +376,7 @@ export default function App() {
                 <p className="text-textSecondary leading-relaxed mb-6">
                   Genre tags, top tracks, follower counts, and a bio. Your Bluppi profile is your musical identity — others discover you through what you listen to.
                 </p>
-                <div className="flex flex-wrap gap-2">
+                <div className="flex overflow-x-auto hide-scrollbar gap-2 pb-2 md:pb-0 md:flex-wrap">
                   {['Top Tracks', 'Genre Tags', 'Follow System', 'Music Identity'].map(tag => (
                     <span key={tag} className="px-3 py-1.5 rounded-lg bg-surfaceRaised border border-divider text-xs text-textSecondary font-medium">{tag}</span>
                   ))}
@@ -431,8 +426,6 @@ export default function App() {
               {/* Phone display */}
               <div className="flex-1 flex justify-center">
                 <div className="relative">
-                  {/* Subtle glow */}
-                  <div className="absolute w-[300px] h-[300px] bg-primary/10 rounded-full blur-[100px] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 pointer-events-none" />
                   <AnimatePresence mode="wait">
                     <motion.div
                       key={activeScreen}
@@ -496,48 +489,11 @@ export default function App() {
           </div>
         </section>
 
-        {/* ══════════════════════ TECH STACK ══════════════════════ */}
-        <section className="py-28 relative">
-          <div className="max-w-5xl mx-auto px-6">
-            <AnimSection className="text-center mb-14">
-              <p className="text-accent font-semibold text-xs tracking-[0.2em] uppercase mb-4">Under the hood</p>
-              <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
-                Built different
-              </h2>
-            </AnimSection>
-
-            <AnimSection delay={0.1}>
-              <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                {[
-                  { label: 'Framework', value: 'Flutter + Dart', accent: false },
-                  { label: 'State', value: 'Riverpod 3.2', accent: false },
-                  { label: 'Networking', value: 'gRPC + Protobuf', accent: true },
-                  { label: 'Backend', value: 'Go Microservices', accent: true },
-                  { label: 'Audio', value: 'just_audio', accent: false },
-                  { label: 'Search', value: 'Apache Solr', accent: false },
-                  { label: 'Auth', value: 'Firebase + Google', accent: false },
-                  { label: 'Transport', value: 'HTTP/2 Streaming', accent: true },
-                  { label: 'License', value: 'MIT — Free Forever', accent: false },
-                ].map((item, i) => (
-                  <div key={i} className={`flex items-center justify-between p-4 rounded-xl border transition-colors duration-300 ${item.accent ? 'bg-surface border-primary/20 hover:border-primary/40' : 'bg-surface/60 border-divider/40 hover:border-divider'}`}>
-                    <span className="text-textMuted text-sm font-medium">{item.label}</span>
-                    <span className={`font-semibold text-sm ${item.accent ? 'text-primary' : 'text-textPrimary'}`}>{item.value}</span>
-                  </div>
-                ))}
-              </div>
-            </AnimSection>
-          </div>
-        </section>
-
         {/* ══════════════════════ OPEN SOURCE CTA ══════════════════════ */}
         <section id="open-source" className="py-28 relative">
           <div className="max-w-4xl mx-auto px-6">
             <AnimSection>
               <div className="relative bg-surface border border-divider/50 rounded-3xl p-12 md:p-16 text-center overflow-hidden">
-                {/* Glow accents */}
-                <div className="absolute top-0 right-0 w-72 h-72 bg-primary/[0.07] blur-[100px] rounded-full pointer-events-none" />
-                <div className="absolute bottom-0 left-0 w-72 h-72 bg-accent/[0.06] blur-[100px] rounded-full pointer-events-none" />
-
                 <div className="relative z-10">
                   <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-surfaceRaised border border-divider mb-6">
                     <GithubIcon className="w-7 h-7 text-textPrimary" />
@@ -575,8 +531,8 @@ export default function App() {
         <div className="max-w-7xl mx-auto px-6 py-12">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-primary flex items-center justify-center">
-                <Music className="w-4 h-4 text-white" />
+              <div className="w-9 h-9 rounded-xl bg-transparent flex items-center justify-center overflow-hidden">
+                <img src="/launcher.png" alt="Bluppi Logo" className="w-full h-full object-cover" />
               </div>
               <div>
                 <span className="font-bold">Bluppi</span>
