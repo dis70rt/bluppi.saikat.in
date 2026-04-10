@@ -3,22 +3,99 @@
 @tailwind utilities;
 
 @layer base {
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
   body {
-    @apply bg-background text-textPrimary antialiased selection:bg-primary/30 selection:text-white;
+    background-color: #0C0A12;
+    color: #ECE8F7;
+    font-family: 'Inter', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: rgba(255, 77, 141, 0.3);
+    color: white;
+  }
+
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: #0C0A12;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #2A2440;
+    border-radius: 3px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #FF4D8D;
   }
 }
 
 @layer utilities {
-  .glass {
-    @apply bg-surface/40 backdrop-blur-md border border-divider;
+  .text-gradient {
+    background: linear-gradient(135deg, #FF4D8D, #FF85B2, #A18BFF);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
-  .glass-card {
-    @apply bg-surface/60 backdrop-blur-xl border border-divider/50 shadow-2xl;
+
+  .glow-primary {
+    box-shadow: 0 0 60px rgba(255, 77, 141, 0.15), 0 0 120px rgba(255, 77, 141, 0.05);
   }
-  .text-glow {
-    text-shadow: 0 0 20px theme('colors.primary / 50%');
+
+  .glow-accent {
+    box-shadow: 0 0 60px rgba(161, 139, 255, 0.15), 0 0 120px rgba(161, 139, 255, 0.05);
   }
-  .text-glow-accent {
-    text-shadow: 0 0 20px theme('colors.accent / 50%');
+
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
   }
+  .hide-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-30px) rotate(2deg); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { opacity: 0.4; }
+  50% { opacity: 0.8; }
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+@keyframes grain {
+  0%, 100% { transform: translate(0, 0); }
+  10% { transform: translate(-5%, -10%); }
+  20% { transform: translate(-15%, 5%); }
+  30% { transform: translate(7%, -25%); }
+  40% { transform: translate(-5%, 25%); }
+  50% { transform: translate(-15%, 10%); }
+  60% { transform: translate(15%, 0%); }
+  70% { transform: translate(0%, 15%); }
+  80% { transform: translate(3%, 35%); }
+  90% { transform: translate(-10%, 10%); }
 }
