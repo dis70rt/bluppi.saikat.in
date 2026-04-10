@@ -21,7 +21,8 @@ export default {
         divider: '#2A2440',
       },
       fontFamily: {
-        sans: ['Outfit', 'sans-serif'], // Outfit is very modern, clean, and neon-friendly
+        sans: ['Outfit', 'sans-serif'], 
+        serif: ['Fraunces', 'serif'],
       },
       animation: {
         'blob': 'blob 7s infinite',
